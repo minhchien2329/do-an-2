@@ -1,0 +1,14 @@
+{
+  "fp32_test_correct": 9862,
+  "test_count": 10000,
+  "validation_count": 6000,
+  "selected": "qat",
+  "ptq": {
+    "validation_correct": 5914,
+    "test_correct": 9863
+  },
+  "qat": {
+    "validation_correct": 5923,
+    "test_correct": 9891
+  }
+}
