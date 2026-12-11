@@ -8,7 +8,7 @@ TinyDigitCNN có 5.018 tham số. Mô hình được huấn luyện bằng PyTor
 | 2 | Suy luận C với tham số FP32 | [02-c-fp32](02-c-fp32/) |
 | 3 | So sánh PTQ và QAT, xuất tham số INT8 | [03-ptq-qat-int8](03-ptq-qat-int8/) |
 | 4 | Suy luận C với INT8 và đối chiếu Python | [04-c-int8](04-c-int8/) |
-| 5 | Kế hoạch RTL trên Vivado | [05-rtl-vivado](05-rtl-vivado/) |
+| 5 | Mô phỏng RTL toàn mạng QAT INT8 trên Vivado và đối chiếu bản C | [05-rtl-vivado](05-rtl-vivado/) |
 
 Báo cáo Word nằm trong [bao-cao](bao-cao/). Các bước dùng chung dữ liệu MNIST trong `data/MNIST/raw`.
 
@@ -33,3 +33,21 @@ gcc -O2 -o 04-c-int8/digit_cnn_int8.exe 04-c-int8/digit_cnn_int8.c -lm
 ```
 
 Checkpoint, trọng số và executable đã có sẵn. Có thể chạy các lệnh demo trực tiếp trên Windows. Lần đo đã lưu cho kết quả FP32 98,62%, PTQ 98,63% và QAT 98,91% trên 10.000 ảnh test. Bản C QAT khớp cả 10.000 nhãn dự đoán của bản tham chiếu Python.
+
+## Bước 5 — Mô phỏng RTL trên Vivado
+
+Mở PowerShell ở thư mục gốc repository và chạy:
+
+```powershell
+.\05-rtl-vivado\run_network_sim.ps1 -VivadoBin 'D:\vivado\2026.1\Vivado\bin'
+```
+
+Thay đường dẫn bằng thư mục `bin` của Vivado 2026.1 trên máy. Bộ dữ liệu
+đối chiếu có sẵn trong repository. Script in kết quả từng ảnh và đường dẫn
+`network.wdb` để xem waveform.
+
+Kết quả Vivado Simulator trên **10 ảnh test MNIST đầu tiên**: **100/100 logit
+INT32 và 10/10 dự đoán khớp bản C QAT INT8**. Ảnh số 0 có nhãn thật là 7,
+cả hai bản đều dự đoán 7. Phạm vi đã kiểm chứng là mô phỏng hành vi RTL.
+Tổng hợp, timing và tích hợp PS–PL trên KV260 là các bước tiếp theo.
+Xem [hướng dẫn và kết quả chi tiết](05-rtl-vivado/README.md).
