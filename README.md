@@ -8,7 +8,7 @@ TinyDigitCNN có 5.018 tham số. Mô hình được huấn luyện bằng PyTor
 | 2 | Suy luận C với tham số FP32 | [02-c-fp32](02-c-fp32/) |
 | 3 | So sánh PTQ và QAT, xuất tham số INT8 | [03-ptq-qat-int8](03-ptq-qat-int8/) |
 | 4 | Suy luận C với INT8 và đối chiếu Python | [04-c-int8](04-c-int8/) |
-| 5 | Mô phỏng RTL toàn mạng QAT INT8 trên Vivado và đối chiếu bản C | [05-rtl-vivado](05-rtl-vivado/) |
+| 5 | Mô phỏng RTL, đối chiếu bản C, tổng hợp và kiểm tra timing KV260 | [05-rtl-vivado](05-rtl-vivado/) |
 
 Báo cáo Word nằm trong [bao-cao](bao-cao/). Các bước dùng chung dữ liệu MNIST trong `data/MNIST/raw`.
 
@@ -48,6 +48,13 @@ Thay đường dẫn bằng thư mục `bin` của Vivado 2026.1 trên máy. B�
 
 Kết quả Vivado Simulator trên **10 ảnh test MNIST đầu tiên**: **100/100 logit
 INT32 và 10/10 dự đoán khớp bản C QAT INT8**. Ảnh số 0 có nhãn thật là 7,
-cả hai bản đều dự đoán 7. Phạm vi đã kiểm chứng là mô phỏng hành vi RTL.
-Tổng hợp, timing và tích hợp PS–PL trên KV260 là các bước tiếp theo.
-Xem [hướng dẫn và kết quả chi tiết](05-rtl-vivado/README.md).
+cả hai bản đều dự đoán 7.
+
+Vivado cũng đã tổng hợp và định tuyến riêng khối RTL cho chip KV260
+`xck26-sfvc784-2LV-c`. Ở mục tiêu 100 MHz, setup sau định tuyến chưa đạt
+(WNS −2,975 ns), còn hold đạt trên các đường đã ràng buộc (WHS +0,101 ns).
+Phần PS–PL và thử nghiệm trên board là các bước tiếp theo.
+
+Xem [hướng dẫn và kết quả chi tiết](05-rtl-vivado/README.md),
+[báo cáo timing và tài nguyên](05-rtl-vivado/kv260-reports/) hoặc
+[checkpoint và waveform đã lưu](05-rtl-vivado/kv260-artifacts/).
