@@ -1,0 +1,31 @@
+#-----------------------------------------------------------
+# xsim v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Tue Dec 15 22:00:25 2026
+# Process ID         : 22196
+# Current directory  : C:/Users/HP/AppData/Local/Temp/da2-axi-3cb40369-8025-4030-b8ce-4a02e2a44c36
+# Command line       : xsim.exe -mode tcl -source {xsim.dir/axi_sim/xsim_script.tcl}
+# Log file           : C:/Users/HP/AppData/Local/Temp/da2-axi-3cb40369-8025-4030-b8ce-4a02e2a44c36/xsim.log
+# Journal file       : C:/Users/HP/AppData/Local/Temp/da2-axi-3cb40369-8025-4030-b8ce-4a02e2a44c36\xsim.jou
+# Running On         : Cindra
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen 5 6600H with Radeon Graphics         
+# CPU Frequency      : 3294 MHz
+# CPU Physical cores : 6
+# CPU Logical cores  : 12
+# Host memory        : 16312 MB
+# Swap memory        : 18881 MB
+# Total Virtual      : 35194 MB
+# Available Virtual  : 17322 MB
+#-----------------------------------------------------------
+source xsim.dir/axi_sim/xsim_script.tcl
+# xsim {axi_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS: AXI4-Lite load/start/done, 2 predictions and 20 logits match C
+$finish called at time : 37000070 ns : File "C:/Users/HP/AppData/Local/Temp/da2-axi-3cb40369-8025-4030-b8ce-4a02e2a44c36/tb_tiny_digit_axi.sv" Line 76
+exit
+INFO: [Common 17-206] Exiting xsim at Tue Dec 15 22:00:31 2026...

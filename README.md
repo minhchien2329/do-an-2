@@ -36,6 +36,12 @@ Checkpoint, trọng số và executable đã có sẵn. Có thể chạy các l�
 
 ## Bước 5 — Mô phỏng RTL trên Vivado
 
+[Bản BRAM và tích hợp PS–PL cho KV260](05-rtl-vivado/kv260-soc/) có
+testbench nạp trực tiếp, waveform, kết quả timing 100 MHz và mã ứng dụng PS.
+Tải [báo cáo tiến độ bước 5 đã cập nhật](bao-cao/B%C3%A1o%20c%C3%A1o%20ti%E1%BA%BFn%20%C4%91%E1%BB%99%20%C4%91%E1%BB%93%20%C3%A1n%202%20-%20B%C6%B0%E1%BB%9Bc%205%20%28Vivado%29.docx)
+để xem hình waveform BRAM, số liệu post-route và phạm vi đã kiểm chứng.
+Các số liệu bên dưới mô tả bản RTL đầu tiên dùng LUTRAM.
+
 Mở PowerShell ở thư mục gốc repository và chạy:
 
 ```powershell

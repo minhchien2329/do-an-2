@@ -1,5 +1,8 @@
 # Bước 5 — Mô phỏng RTL TinyDigitCNN INT8 trên Vivado
 
+Bản tiếp theo dùng BRAM đồng bộ và giao tiếp PS–PL được lưu tại
+[kv260-soc](kv260-soc/). Số liệu bên dưới thuộc bản RTL đầu tiên dùng LUTRAM.
+
 Trạng thái: RTL TinyDigitCNN QAT INT8 đã chạy mô phỏng hành vi trên Vivado 2026.1.
 Với 10 ảnh test MNIST đầu tiên, 100/100 logit INT32 và 10/10 dự đoán khớp bản C.
 Đã tổng hợp và định tuyến khối RTL độc lập trên part KV260. Setup chưa đạt 100 MHz.

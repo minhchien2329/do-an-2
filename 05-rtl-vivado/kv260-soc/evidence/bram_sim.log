@@ -1,0 +1,47 @@
+#-----------------------------------------------------------
+# xsim v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Tue Dec 15 22:03:38 2026
+# Process ID         : 6440
+# Current directory  : D:/a2/da2-bram-sim-f0a88caf
+# Command line       : xsim.exe -mode tcl -source {xsim.dir/bram_sim/xsim_script.tcl}
+# Log file           : D:/a2/da2-bram-sim-f0a88caf/xsim.log
+# Journal file       : D:/a2/da2-bram-sim-f0a88caf\xsim.jou
+# Running On         : Cindra
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen 5 6600H with Radeon Graphics         
+# CPU Frequency      : 3294 MHz
+# CPU Physical cores : 6
+# CPU Logical cores  : 12
+# Host memory        : 16312 MB
+# Swap memory        : 18881 MB
+# Total Virtual      : 35194 MB
+# Available Virtual  : 20631 MB
+#-----------------------------------------------------------
+source xsim.dir/bram_sim/xsim_script.tcl
+# xsim {bram_sim} -wdb {bram_network.wdb} -autoloadwcfg -tclbatch {bram_wave.tcl}
+Time resolution is 1 ps
+source bram_wave.tcl
+## foreach signal {load_we load_addr load_data start busy done logit_valid logit_index logit prediction dut/stage} {
+##     log_wave [get_objects /tb_tiny_digit_bram/$signal]
+## }
+## run all
+Sample 0: label=7 RTL=7 C=7 logits=10/10
+Sample 1: label=2 RTL=2 C=2 logits=10/10
+Sample 2: label=1 RTL=1 C=1 logits=10/10
+Sample 3: label=0 RTL=0 C=0 logits=10/10
+Sample 4: label=4 RTL=4 C=4 logits=10/10
+Sample 5: label=1 RTL=1 C=1 logits=10/10
+Sample 6: label=4 RTL=4 C=4 logits=10/10
+Sample 7: label=9 RTL=9 C=9 logits=10/10
+Sample 8: label=5 RTL=5 C=5 logits=10/10
+Sample 9: label=9 RTL=9 C=9 logits=10/10
+PASS: 10/10 predictions and 100/100 INT32 logits match C
+$finish called at time : 183441330 ns : File "D:/a2/da2-bram-sim-f0a88caf/tb_tiny_digit_bram.sv" Line 61
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:22 . Memory (MB): peak = 237.617 ; gain = 0.000
+## quit
+INFO: xsimkernel Simulation Memory Usage: 21260 KB (Peak: 21260 KB), Simulation CPU Usage: 21108 ms
+INFO: [Common 17-206] Exiting xsim at Tue Dec 15 22:04:03 2026...
